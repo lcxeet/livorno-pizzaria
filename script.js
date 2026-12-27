@@ -195,7 +195,7 @@ function updateCart() {
 
   if (cart.length === 0) {
     container.innerHTML = `
-      <p class="empty-cart">Seu carrinho está vazio. 🍕</p>
+      <p class="empty-cart">Seu carrinho está vazio.</p>
     `;
     return;
   }
@@ -257,16 +257,16 @@ function checkout() {
     (sum, item) => sum + item.price * item.quantity, 0
   );
 
-  let message = `🍕 *NOVO PEDIDO - LIVORNO PIZZARIA*\n\n`;
-  message += `🛒 *ITENS DO PEDIDO:*\n`;
+  let message = `\u{1F355} *NOVO PEDIDO - LIVORNO PIZZARIA*\n\n`;
+  message += `\u{1F6D2} *ITENS DO PEDIDO:*\n`;
 
   cart.forEach(item => {
     message += `\n${item.quantity}x ${item.name}`;
     message += `\nSubtotal: ${money(item.price * item.quantity)}\n`;
   });
 
-  message += `\n💰 *TOTAL: ${money(total)}*\n\n`;
-  message += `Olá! Gostaria de fazer este pedido. Aguardo confirmação! ❤️`;
+  message += `\n\u{1F4B0} *TOTAL: ${money(total)}*\n\n`;
+  message += `Olá! Gostaria de fazer este pedido. Aguardo confirmação! \u{2764}\u{FE0F}`;
 
   const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
