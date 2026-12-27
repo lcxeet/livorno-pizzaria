@@ -1,1 +1,130 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#15100e">
+  <meta name="description" content="Livorno Pizzaria - Peça sua pizza favorita!">
+  <title>Livorno Pizzaria | Uma experiência deliciosa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <span>🍕 FEITA COM CARINHO, SERVIDA COM SABOR</span>
+  </div>
+
+  <header class="header">
+    <a href="#" class="logo">
+      <span class="logo-icon">L</span>
+      <span class="logo-text">LIVORNO<small>P I Z Z A R I A</small></span>
+    </a>
+
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#sobre">Sobre nós</a>
+    </nav>
+
+    <button class="cart-button" onclick="openCart()">
+      🛒 <span>Meu pedido</span>
+      <b id="cart-count">0</b>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <span class="eyebrow">BEM-VINDO À LIVORNO</span>
+        <h1>Uma pizza.<br>Mil <em>momentos.</em></h1>
+        <p>O sabor que transforma qualquer momento em uma ocasião especial.</p>
+        <a href="#cardapio" class="primary-button">VER NOSSO CARDÁPIO <span>→</span></a>
+        <div class="hero-note">🍕 Preparada para deixar seu dia mais gostoso.</div>
+      </div>
+      <div class="hero-image"></div>
+      <div class="hero-stamp">FEITO COM<br><strong>PAIXÃO</strong><br>♥</div>
+    </section>
+
+    <section class="features">
+      <div><span>🍕</span><strong>Sabor especial</strong><small>Uma experiência deliciosa</small></div>
+      <div><span>❤️</span><strong>Feito com carinho</strong><small>Qualidade em cada detalhe</small></div>
+      <div><span>🛵</span><strong>Peça pelo WhatsApp</strong><small>Seu pedido sem complicação</small></div>
+    </section>
+
+    <section class="menu-section" id="cardapio">
+      <div class="section-heading">
+        <span class="eyebrow">ESCOLHA SUA FAVORITA</span>
+        <h2>Nosso <em>cardápio</em></h2>
+        <p>Encontre sua próxima pizza favorita.</p>
+      </div>
+
+      <div class="categories" id="categories">
+        <button class="category active" data-category="Todas">Todas</button>
+        <button class="category" data-category="Tradicionais">Tradicionais</button>
+        <button class="category" data-category="Especiais">Especiais</button>
+        <button class="category" data-category="Doces">Doces</button>
+      </div>
+
+      <div class="products" id="products"></div>
+    </section>
+
+    <section class="banner" id="sobre">
+      <div>
+        <span class="eyebrow">O JEITO LIVORNO DE FAZER</span>
+        <h2>Bons momentos<br>começam à mesa.</h2>
+        <p>Reúna quem você gosta e aproveite uma experiência cheia de sabor.</p>
+        <a href="#cardapio" class="primary-button">ESCOLHER MINHA PIZZA →</a>
+      </div>
+    </section>
+
+    <section class="closing">
+      <span>🍕</span>
+      <h2>Já escolheu a sua?</h2>
+      <p>Seu próximo momento delicioso está a poucos cliques.</p>
+      <a href="#cardapio" class="primary-button">FAZER MEU PEDIDO</a>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#" class="logo">
+      <span class="logo-icon">L</span>
+      <span class="logo-text">LIVORNO<small>P I Z Z A R I A</small></span>
+    </a>
+    <p>Uma experiência deliciosa. ❤️</p>
+    <small>© 2026 Livorno Pizzaria. Todos os direitos reservados.</small>
+    <div class="credit">Desenvolvido por <strong>LCXEET AI</strong></div>
+  </footer>
+
+  <button class="floating-cart" onclick="openCart()" aria-label="Abrir carrinho">
+    🛒 <span id="floating-count">0</span>
+  </button>
+
+  <div class="modal-overlay" id="cart-modal">
+    <div class="cart-modal">
+      <div class="cart-header">
+        <div><span class="eyebrow">SEU PEDIDO</span><h2>Meu carrinho</h2></div>
+        <button class="close-button" onclick="closeCart()">✕</button>
+      </div>
+
+      <div id="cart-items" class="cart-items">
+        <p class="empty-cart">Seu carrinho está vazio. 🍕</p>
+      </div>
+
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cart-total">R$ 0,00</strong>
+      </div>
+
+      <button class="checkout-button" onclick="checkout()">FINALIZAR PELO WHATSAPP →</button>
+      <button class="continue-button" onclick="closeCart()">CONTINUAR ESCOLHENDO</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
