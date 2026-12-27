@@ -7,8 +7,6 @@ const WHATSAPP_NUMBER = "554630571020";
 
 // ==========================================
 // CARDÁPIO
-// Produtos e preços demonstrativos.
-// Substituir pelos dados oficiais da Livorno.
 // ==========================================
 
 const products = [
@@ -241,7 +239,7 @@ document.addEventListener("keydown", event => {
 });
 
 // ==========================================
-// FINALIZAR PEDIDO PELO WHATSAPP
+// FINALIZAR DIRETO PELO WHATSAPP
 // ==========================================
 
 function checkout() {
@@ -255,41 +253,11 @@ function checkout() {
     return;
   }
 
-  const name = prompt("Qual é o seu nome?");
-
-  if (!name || !name.trim()) return;
-
-  const address = prompt("Informe o endereço para entrega ou escreva RETIRADA:");
-
-  if (!address || !address.trim()) return;
-
-  const payment = prompt(
-    "Qual será a forma de pagamento?\n\n1 - Pix\n2 - Dinheiro\n3 - Cartão"
-  );
-
-  if (!payment || !payment.trim()) return;
-
-  const paymentOptions = {
-    "1": "Pix",
-    "2": "Dinheiro",
-    "3": "Cartão"
-  };
-
-  const paymentMethod = paymentOptions[payment.trim()];
-
-  if (!paymentMethod) {
-    alert("Escolha uma opção válida de pagamento.");
-    return;
-  }
-
   const total = cart.reduce(
     (sum, item) => sum + item.price * item.quantity, 0
   );
 
   let message = `🍕 *NOVO PEDIDO - LIVORNO PIZZARIA*\n\n`;
-
-  message += `👤 *Cliente:* ${name.trim()}\n`;
-  message += `📍 *Endereço:* ${address.trim()}\n\n`;
   message += `🛒 *ITENS DO PEDIDO:*\n`;
 
   cart.forEach(item => {
@@ -297,9 +265,8 @@ function checkout() {
     message += `\nSubtotal: ${money(item.price * item.quantity)}\n`;
   });
 
-  message += `\n💰 *TOTAL: ${money(total)}*\n`;
-  message += `💳 *Pagamento:* ${paymentMethod}\n\n`;
-  message += `Aguardo a confirmação do meu pedido! ❤️`;
+  message += `\n💰 *TOTAL: ${money(total)}*\n\n`;
+  message += `Olá! Gostaria de fazer este pedido. Aguardo confirmação! ❤️`;
 
   const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
