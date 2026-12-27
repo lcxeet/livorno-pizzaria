@@ -1,8 +1,14 @@
 
+// ==========================================
+// LIVORNO PIZZARIA - CONFIGURAÇÕES
+// ==========================================
+
 const WHATSAPP_NUMBER = "554630571020";
 
 // ==========================================
-// LIVORNO PIZZARIA - CARDÁPIO
+// CARDÁPIO
+// Produtos e preços demonstrativos.
+// Substituir pelos dados oficiais da Livorno.
 // ==========================================
 
 const products = [
@@ -56,6 +62,10 @@ const products = [
   }
 ];
 
+// ==========================================
+// CARRINHO
+// ==========================================
+
 let cart = [];
 
 const money = value => value.toLocaleString("pt-BR", {
@@ -76,10 +86,12 @@ function renderProducts(category = "Todas") {
 
   container.innerHTML = filtered.map(product => `
     <article class="product-card">
-      <img class="product-image"
+      <img
+        class="product-image"
         src="${product.image}"
         alt="${product.name}"
-        loading="lazy">
+        loading="lazy"
+      >
 
       <div class="product-info">
         <h3>${product.name}</h3>
@@ -97,7 +109,7 @@ function renderProducts(category = "Todas") {
 }
 
 // ==========================================
-// FILTROS
+// FILTROS DO CARDÁPIO
 // ==========================================
 
 document.querySelectorAll(".category").forEach(button => {
@@ -106,6 +118,7 @@ document.querySelectorAll(".category").forEach(button => {
       ?.classList.remove("active");
 
     button.classList.add("active");
+
     renderProducts(button.dataset.category);
   });
 });
@@ -116,6 +129,7 @@ document.querySelectorAll(".category").forEach(button => {
 
 function addToCart(id) {
   const product = products.find(item => item.id === id);
+
   if (!product) return;
 
   const existing = cart.find(item => item.id === id);
@@ -123,7 +137,10 @@ function addToCart(id) {
   if (existing) {
     existing.quantity++;
   } else {
-    cart.push({ ...product, quantity: 1 });
+    cart.push({
+      ...product,
+      quantity: 1
+    });
   }
 
   updateCart();
@@ -147,6 +164,7 @@ function addToCart(id) {
 
 function changeQuantity(id, change) {
   const item = cart.find(product => product.id === id);
+
   if (!item) return;
 
   item.quantity += change;
@@ -232,12 +250,16 @@ function checkout() {
     return;
   }
 
+  if (!/^55\d{10,11}$/.test(WHATSAPP_NUMBER)) {
+    alert("O número de WhatsApp está incorreto.");
+    return;
+  }
+
   const name = prompt("Qual é o seu nome?");
+
   if (!name || !name.trim()) return;
 
-  const address = prompt(
-    "Informe o endereço para entrega ou escreva RETIRADA:"
-  );
+  const address = prompt("Informe o endereço para entrega ou escreva RETIRADA:");
 
   if (!address || !address.trim()) return;
 
@@ -281,7 +303,7 @@ function checkout() {
 
   const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
-  window.open(url, "_blank");
+  window.location.href = url;
 }
 
 // ==========================================
